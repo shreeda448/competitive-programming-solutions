@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <set>
 #include <vector>
 using namespace std;
 
@@ -56,52 +57,54 @@ template <typename T> ostream &operator<<(ostream &out, const vector<T> &v) {
 void solve() {
   int n, m;
   cin >> n >> m;
-  vector<int> a(n);
-  for (auto &x : a)
+  vector<int> a(n), b(m);
+  for (int &x : a)
     cin >> x;
-  vector<int> b(m);
-  for (auto &x : b)
+  for (int &x : b)
     cin >> x;
-  int alice = 0, bob = 0, aorb = 0;
-  map<int, int> fr;
-  for (int i = 0; i < n; i++) {
-    for (int j = a[i]; j <= n + m; j += a[i]) {
-      fr[j]++;
+
+  int limit = n + m;
+
+  vector<int> cntA(limit + 1, 0);
+  for (int x : a) {
+    cntA[x]++;
+  }
+
+  vector<int> divisible(limit + 1, 0);
+
+  for (int x = 1; x <= limit; x++) {
+    if (cntA[x] == 0)
+      continue;
+
+    for (int y = x; y <= limit; y += x) {
+      divisible[y] += cntA[x];
     }
   }
-  for (int i = 0; i < m; i++) {
-    auto it = fr.find(b[i]);
-    if (it == fr.end()) {
+
+  int alice = 0, bob = 0, aorb = 0;
+
+  for (int y : b) {
+    if (divisible[y] == n) {
+      alice++;
+    } else if (divisible[y] == 0) {
       bob++;
     } else {
-      int q = n - it->second;
-      if (q == 0) {
-        alice++;
-      } else {
-        aorb++;
-      }
+      aorb++;
     }
   }
-  if (alice > bob) {
-    aorb -= alice - bob;
-    if (aorb < 0) {
-      cout << "Alice" << nline;
-      return;
-    }
-    bob = alice;
-  } else {
-    aorb -= bob - alice;
-    if (aorb < 0) {
-      cout << "Bob" << nline;
-      return;
-    }
-  }
+
   if (aorb & 1) {
-    cout << "Alice" << nline;
-    return;
+    if (alice >= bob) {
+      cout << "Alice" << nline;
+    } else {
+      cout << "Bob" << nline;
+    }
   } else {
-    cout << "Bob" << nline;
-    return;
+    if (alice > bob) {
+      cout << "Alice" << nline;
+    } else {
+      cout << "Bob" << nline;
+    }
   }
 }
 

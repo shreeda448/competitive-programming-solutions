@@ -3,9 +3,9 @@ using namespace std;
 
 // Fast I/O
 #define fastio()                                                               \
-  ios_base::sync_with_stdio(false);                                            \
-  cin.tie(NULL);                                                               \
-  cout.tie(NULL)
+    ios_base::sync_with_stdio(false);                                          \
+    cin.tie(NULL);                                                             \
+    cout.tie(NULL)
 
 // Type Aliases
 using ll = long long;
@@ -41,50 +41,50 @@ typedef vector<pll> vpll;
 
 // Vector IO
 template <typename T> istream &operator>>(istream &in, vector<T> &v) {
-  for (auto &x : v)
-    in >> x;
-  return in;
+    for (auto &x : v)
+        in >> x;
+    return in;
 }
 
 template <typename T> ostream &operator<<(ostream &out, const vector<T> &v) {
-  for (int i = 0; i < sz(v); ++i)
-    out << v[i] << (i == sz(v) - 1 ? "" : " ");
-  return out;
+    for (int i = 0; i < sz(v); ++i)
+        out << v[i] << (i == sz(v) - 1 ? "" : " ");
+    return out;
 }
 void solve() {
-  int a, b;
-  cin >> a >> b;
-  if (b > a + 1) {
-    cout << -1 << nline;
-    return;
-  }
-  if (a % 2 == 0) {
-    if (b % 2 == 0) {
-      cout << a << nline;
-      return;
-    } else {
-      cout << a + 1 << nline;
-      return;
+    int a, b;
+    cin >> a >> b;
+    if (b > a + 1) {
+        cout << -1 << nline;
+        return;
     }
-  } else {
-    if (b % 2 == 0) {
-      cout << a + 1 << nline;
-      return;
+    if (a % 2 == 0) {
+        if (b % 2 == 0) {
+            cout << a << nline;
+            return;
+        } else {
+            cout << a + 1 << nline;
+            return;
+        }
     } else {
-      cout << a << nline;
-      return;
+        if (b % 2 == 0) {
+            cout << a + 1 << nline;
+            return;
+        } else {
+            cout << a << nline;
+            return;
+        }
     }
-  }
 }
 
 int main() {
-  fastio();
-  cout << fixed << setprecision(10);
-  int t = 1;
-  cin >> t;
-  while (t--) {
-    solve();
-  }
+    fastio();
+    cout << fixed << setprecision(10);
+    int t = 1;
+    cin >> t;
+    while (t--) {
+        solve();
+    }
 
-  return 0;
+    return 0;
 }

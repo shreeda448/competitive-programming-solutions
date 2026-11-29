@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+#include <vector>
 using namespace std;
 
 // Fast I/O
@@ -39,26 +40,40 @@ typedef pair<ll, ll> pll;
 typedef vector<pii> vpii;
 typedef vector<pll> vpll;
 
-// vector IO
+// Vector IO
 template <typename T> istream &operator>>(istream &in, vector<T> &v) {
   for (auto &x : v)
     in >> x;
   return in;
 }
+
 template <typename T> ostream &operator<<(ostream &out, const vector<T> &v) {
   for (int i = 0; i < sz(v); ++i)
     out << v[i] << (i == sz(v) - 1 ? "" : " ");
   return out;
 }
-void solve() {}
+
+void solve() {
+  int n;
+  cin >> n;
+  vector<int> dp(n);
+  dp[0] = 0;
+  if (n > 1)
+    dp[1] = 2;
+  for (int i = 2; i < n; i++) {
+    dp[i] = 2 * dp[i - 2];
+  }
+  cout << dp[n - 1] << nline;
+}
 
 int main() {
   fastio();
-  cout << fixed << setprecision(10); // Standardize floating point precision
+  cout << fixed << setprecision(10);
+
   int t = 1;
-  cin >> t;
   while (t--) {
     solve();
   }
+
   return 0;
 }

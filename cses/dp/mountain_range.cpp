@@ -51,35 +51,34 @@ template <typename T> ostream &operator<<(ostream &out, const vector<T> &v) {
     out << v[i] << (i == sz(v) - 1 ? "" : " ");
   return out;
 }
+
+vector<int> calcNextG(vector<int> h) {
+  int n = h.size();
+  vector<int> nextGreatest(n);
+  stack<int> stk;
+  for (int i = n - 1; i >= 0; --i) {
+    while (!stk.empty() && h[stk.top()] < h[i]) {
+      stk.pop();
+    }
+    if (stk.empty()) {
+      nextGreatest[i] = n;
+    } else {
+      nextGreatest[i] = stk.top();
+    }
+    stk.push(i);
+  }
+  return nextGreatest;
+}
+
 void solve() {
   int n;
   cin >> n;
-  vector<ll> h(n);
+  vector<int> h(n);
   cin >> h;
-  vector<ll> dp(n);
-  dp[0] = h[0];
-  for (int i = 1; i < n; i++) {
-    if (h[i] < h[i - 1]) {
-      dp[i] = max(dp[i - 1], h[i]);
-    } else if (h[i] > h[i - 1]) {
-      dp[i] = h[i];
-    }
-  }
-  int mx = 0, cur = h[0], cnt = 0;
-  for (int i = 0; i < n; i++) {
-    if (dp[i] == cur) {
-      cnt++;
-    } else {
-      mx = max(mx, cnt);
-      cur = h[i];
-      cnt = 1;
-    }
-  }
-  if (cnt > 0) {
-    mx = max(cnt, mx);
-  }
-  cout << mx << nline;
-  return;
+  vector<int> nextGreatest = calcNextG(h);
+  for (auto x : nextGreatest)
+    cout << x << " ";
+  cout << nline;
 }
 
 int main() {

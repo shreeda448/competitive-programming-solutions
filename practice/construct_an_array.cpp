@@ -40,105 +40,52 @@ typedef pair<ll, ll> pll;
 typedef vector<pii> vpii;
 typedef vector<pll> vpll;
 
-// vector IO
+// Vector IO
 template <typename T> istream &operator>>(istream &in, vector<T> &v) {
   for (auto &x : v)
     in >> x;
   return in;
 }
+
 template <typename T> ostream &operator<<(ostream &out, const vector<T> &v) {
   for (int i = 0; i < sz(v); ++i)
     out << v[i] << (i == sz(v) - 1 ? "" : " ");
   return out;
 }
-// edge if |ai| > |aj| from j to i
+
 void solve() {
   int n, m;
   cin >> n >> m;
-  vector<vector<int>> adj(n);
-  vector<int> deg(n);
-  vector<bool> sign(n);
-  vector<vector<int>> val;
-  for (int i = 0; i < m; i++) {
-    int o, p, q;
-    cin >> o >> p >> q;
-    val.pb({o, p - 1, q - 1});
-    if (p == q && o == 1) {
-      sign[p - 1] = true;
-    }
+  vector<vector<int>> b(n, vector<int>(n));
+  while (m--) {
+    int o, i, j;
+    cin >> o >> i >> j;
+    --i;
+    --j;
+    b[i][j] = o;
+    b[j][i] = o;
   }
-
-  for (int i = 0; i < val.size(); i++) {
-    if ((val[i][0] == 1 && !sign[val[i][1]] && !sign[val[i][2]]) ||
-        (val[i][0] == 2 && sign[val[i][1]] && sign[val[i][2]])) {
-      cout << "NO" << nline;
-      return;
-    }
-  }
-  for (int i = 0; i < val.size(); i++) {
-    int o = val[i][0];
-    int u = val[i][1];
-    int w = val[i][2];
-    if (u != w) {
-      if (sign[u] != sign[w]) {
-        int pos = sign[u] ? u : w;
-        int neg = sign[w] ? u : w;
-        if (o == 1) {
-          adj[neg].pb(pos);
-          deg[pos]++;
-        } else {
-          adj[pos].pb(neg);
-          deg[neg]++;
-        }
+  vector<vector<int>> g(n);
+  for (int i = 0; i < n; i++)
+    for (int j = 0; j < n; j++) {
+      if (b[i][i] == 1 && b[j][j] == 2) {
+        if (b[i][j] == 1)
+          g[j].push_back(i);
+        else
+          g[i].push_back(j);
       }
     }
-  }
-  queue<int> q;
-  for (int i = 0; i < n; i++) {
-    if (deg[i] == 0) {
-      q.push(i);
-    }
-  }
-  vector<int> order;
-  while (!q.empty()) {
-    int g = q.front();
-    order.push_back(g);
-    q.pop();
-    for (int i = 0; i < adj[g].size(); i++) {
-      deg[adj[g][i]]--;
-      if (deg[adj[g][i]] == 0) {
-        q.push(adj[g][i]);
-      }
-    }
-  }
-  if (order.size() < n) {
-    cout << "NO" << nline;
-    return;
-  }
-  cout << "YES" << nline;
-  vector<int> res(n);
-  for (int i = 0; i < n; i++) {
-    res[order[i]] = i + 1;
-  }
-  for (int i = 0; i < n; i++) {
-    if (!sign[i]) {
-      res[i] *= -1;
-    }
-  }
-  for (int i = 0; i < n; i++) {
-    cout << res[i] << " ";
-  }
-  cout << nline;
-  return;
 }
 
 int main() {
   fastio();
-  cout << fixed << setprecision(10); // Standardize floating point precision
+  cout << fixed << setprecision(10);
+
   int t = 1;
   cin >> t;
   while (t--) {
     solve();
   }
+
   return 0;
 }
